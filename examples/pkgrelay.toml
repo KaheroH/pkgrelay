@@ -1,0 +1,49 @@
+# pkgrelay example config. Point Go at it with:
+#   GOPROXY=http://127.0.0.1:10000/go,https://proxy.golang.org,direct
+#   GONOSUMDB=git.example.com,gitlab.example.com
+
+listen = "127.0.0.1:10000"
+health_interval_secs = 300
+# socket, cache_dir and log_dir default to the systemd unit's directories, else XDG.
+
+[[upstream]]
+name = "gs"
+kind = "gitlab"
+host = "gitlab.example.com"
+# Under the NixOS module: a LoadCredential= name. Elsewhere: { file = "..." },
+# { env = "GITLAB_TOKEN" } or { command = ["pass", "show", "gitlab/work"] }.
+token = { credential = "gs" }
+
+[[upstream]]
+name = "github"
+kind = "github"
+# No token: public repositories only, 60 API requests/hour.
+
+[go]
+mount = "/go"
+
+# Modules hosted on gitlab.example.com under their own paths.
+[[go.route]]
+prefix = "gitlab.example.com/"
+upstream = "gs"
+
+# Modules whose import path still says git.example.com but whose projects now live on
+# gitlab.example.com at the same path. artifactory_compat keeps go.sum hashes recorded
+# against Artifactory valid.
+[[go.route]]
+prefix = "git.example.com/"
+upstream = "gs"
+artifactory_compat = true
+
+# A module whose project path differs from its import path.
+[[go.module]]
+path = "git.example.com/team/app"
+upstream = "gs"
+project = "team/services/app"
+artifactory_compat = true
+
+# A home example: a GitHub-hosted module.
+[[go.route]]
+prefix = "github.com/KaheroH/"
+upstream = "github"
+project_prefix = "KaheroH"

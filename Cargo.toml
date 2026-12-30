@@ -1,0 +1,34 @@
+[package]
+name = "pkgrelay"
+version = "0.1.0"
+edition = "2024"
+authors = ["KaheroH"]
+license = "MIT"
+description = "Package proxy for private forges: Go modules from GitLab/GitHub today, pluggable ecosystems and upstreams"
+
+[dependencies]
+anyhow = "1"
+async-trait = "0.1"
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+bytes = "1"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4", features = ["derive", "env"] }
+dirs = "6"
+flowmap = { git = "https://github.com/KaheroH/flowmap", rev = "7cbb6a8fd1027ea96f7156c6a2237f2681528cf2" }
+ratatui = "0.30"
+reqwest = { version = "0.13", default-features = false, features = ["json", "native-tls", "charset", "http2", "system-proxy"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "fs", "io-util", "process", "signal", "sync", "time"] }
+toml = "1"
+tracing = "0.1"
+tracing-appender = "0.2"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt", "json", "registry"] }
+urlencoding = "2"
+uuid = { version = "1", features = ["v4"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[dev-dependencies]
+base64 = "0.22"
+sha2 = "0.10"
+tempfile = "3"
